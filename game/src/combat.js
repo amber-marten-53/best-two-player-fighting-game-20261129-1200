@@ -9,7 +9,7 @@ export function beginRound(match) {
   match.clock = 99;
   match.elapsed = 0;
   match.result = null;
-  match.callout = 'ROUND 1  /  FIGHT!';
+  match.callout = `ROUND ${match.round}  /  FIGHT!`;
   match.calloutTime = 1.6;
   match.fighters.forEach((fighter) => {
     fighter.hp = 100; fighter.energy = 25; fighter.x = fighter.side === 0 ? 405 : 875;
@@ -111,6 +111,13 @@ export function stepMatch(match, input, dt = 1 / 60) {
       match.callout = fighter.attack.name; match.calloutTime = 1;
     }
   });
+  const left = a.x <= b.x ? a : b;
+  const right = left === a ? b : a;
+  if (right.x - left.x < 106) {
+    const midpoint = (left.x + right.x) / 2;
+    left.x = Math.max(190, midpoint - 53);
+    right.x = Math.min(1070, midpoint + 53);
+  }
   match.particles = match.particles.filter((particle) => (particle.life -= dt) > 0);
 }
 
